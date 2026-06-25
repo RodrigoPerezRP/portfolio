@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { navItems, socialLinks } from '../data/portfolio';
+---
+
+<footer id="contact" class="mx-auto mt-32 w-full max-w-[1080px] px-6 pb-10 md:mt-36">
+  <div class="flex flex-col items-center justify-between gap-8 border-b border-[var(--line)] pb-8 md:flex-row">
+    <Logo muted />
+
+    <div class="flex items-center gap-5 text-[var(--heading)] dark:text-[#dcdce3]">
+      {socialLinks.map((link) => (
+        <a class="transition hover:text-[#2aa4ff]" href={link.href} aria-label={link.label} target="_blank" rel="noopener noreferrer">
+          <Icon name={link.icon} class="size-5" />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-9 flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+    <nav class="flex flex-wrap justify-center gap-x-9 gap-y-3 text-[13px] font-medium text-[var(--heading)] dark:text-[var(--muted)]">
+      {navItems.map((item) => (
+        <a class="transition hover:text-[#2aa4ff]" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <p class="text-[13px] text-[var(--muted)]">
+      Designed and built by <span class="text-[#2aa4ff]">Rodrigo</span>
+    </p>
+  </div>
+</footer>

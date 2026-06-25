@@ -1,0 +1,18 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import ProjectGalleryModal from './ProjectGalleryModal.astro';
+import SectionTitle from './SectionTitle.astro';
+import { projects } from '../data/portfolio';
+---
+
+<section id="projects" class="mx-auto w-full max-w-[1080px] px-6 pt-28 md:pt-32">
+  <SectionTitle title="Projects" subtitle="Things I've built so far" />
+
+  <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((project) => (
+      <ProjectCard {...project} />
+    ))}
+  </div>
+
+  <ProjectGalleryModal />
+</section>

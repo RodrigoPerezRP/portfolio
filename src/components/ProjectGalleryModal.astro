@@ -1,0 +1,178 @@
+---
+import 'swiper/css/bundle';
+import Icon from './Icon.astro';
+import { projects } from '../data/portfolio';
+
+const galleries = projects.map((project) => ({
+  id: project.id,
+  title: project.title,
+  gallery: project.gallery,
+  codeUrl: project.codeUrl,
+}));
+---
+
+<dialog
+  id="project-gallery"
+  class="m-auto w-[min(92vw,1020px)] rounded-lg bg-[var(--surface)] p-0 text-[var(--text)] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+  aria-labelledby="project-gallery-title"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <h2 id="project-gallery-title" class="text-xl font-bold text-[var(--heading)] dark:text-[var(--text)]">
+        Project Preview
+      </h2>
+      <a
+        id="gallery-code-url"
+        class="inline-flex items-center gap-2 rounded-full bg-[var(--surface-muted)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text)] transition hover:bg-[#2aa4ff] hover:text-white border border-[var(--line)]"
+        href="#"
+        target="_blank"
+      >
+        <Icon name="github" class="size-3.5" />
+        View Code
+      </a>
+    </div>
+    <button
+      class="grid size-10 place-items-center rounded-full text-[var(--heading)] transition hover:bg-[var(--surface-muted)]"
+      type="button"
+      data-gallery-close
+      aria-label="Close project preview"
+    >
+      <Icon name="x" set="lucide" class="size-6" />
+    </button>
+  </div>
+
+  <div class="p-4 sm:p-6">
+    <div class="project-swiper swiper overflow-hidden rounded-lg">
+      <div class="swiper-wrapper"></div>
+      <div class="swiper-button-prev" aria-label="Previous project image"></div>
+      <div class="swiper-button-next" aria-label="Next project image"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</dialog>
+
+<script id="project-gallery-data" type="application/json" set:html={JSON.stringify(galleries)} />
+
+<script>
+  import Swiper from 'swiper';
+  import { EffectCreative, Keyboard, Navigation, Pagination } from 'swiper/modules';
+
+  const galleryDialog = document.querySelector('#project-gallery');
+  const galleryTitle = document.querySelector('#project-gallery-title');
+  const galleryCodeUrl = document.querySelector('#gallery-code-url');
+  const swiperEl = document.querySelector('.project-swiper');
+  const swiperWrapper = document.querySelector('.project-swiper .swiper-wrapper');
+  const closeButton = document.querySelector('[data-gallery-close]');
+  const galleryData = document.querySelector('#project-gallery-data');
+  const galleries = JSON.parse(galleryData?.textContent ?? '[]');
+  const galleryById = new Map(galleries.map((gallery) => [gallery.id, gallery]));
+  let projectSwiper;
+
+  const createSlide = (slide) => {
+    const swiperSlide = document.createElement('div');
+    swiperSlide.className = 'swiper-slide';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative grid aspect-[16/10] place-items-center overflow-hidden rounded-lg bg-[var(--surface-muted)]';
+
+    if (slide.src) {
+      const image = document.createElement('img');
+      image.className = 'h-full w-full object-contain';
+      image.src = slide.src;
+      image.alt = slide.alt;
+      image.loading = 'lazy';
+      wrapper.append(image);
+    } else {
+      wrapper.style.background = `${slide.background}`;
+    }
+
+    const label = document.createElement('span');
+    label.className = 'absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-sm font-semibold text-white backdrop-blur';
+    label.textContent = slide.alt;
+
+    wrapper.append(label);
+    swiperSlide.append(wrapper);
+    return swiperSlide;
+  };
+
+  const openGallery = (projectId) => {
+    const project = galleryById.get(projectId);
+    if (!project || !galleryDialog || !swiperEl || !swiperWrapper) return;
+
+    galleryTitle.textContent = project.title;
+    if (galleryCodeUrl) {
+      if (project.codeUrl) {
+        galleryCodeUrl.setAttribute('href', project.codeUrl);
+        galleryCodeUrl.style.display = 'inline-flex';
+      } else {
+        galleryCodeUrl.style.display = 'none';
+      }
+    }
+    projectSwiper?.destroy(true, true);
+    projectSwiper = undefined;
+    swiperWrapper.innerHTML = '';
+    project.gallery.forEach((slide) => swiperWrapper.append(createSlide(slide)));
+
+    projectSwiper = new Swiper(swiperEl, {
+      modules: [EffectCreative, Keyboard, Navigation, Pagination],
+      slidesPerView: 1,
+      speed: 650,
+      loop: true,
+      grabCursor: true,
+      effect: 'creative',
+      keyboard: {
+        enabled: true,
+      },
+      pagination: {
+        el: '.project-swiper .swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.project-swiper .swiper-button-next',
+        prevEl: '.project-swiper .swiper-button-prev',
+      },
+      creativeEffect: {
+        prev: {
+          shadow: true,
+          translate: ['-120%', 0, -500],
+        },
+        next: {
+          shadow: true,
+          translate: ['120%', 0, -500],
+        },
+      },
+    });
+
+    galleryDialog.showModal();
+  };
+
+  document.querySelectorAll('[data-project-gallery]').forEach((button) => {
+    button.addEventListener('click', () => openGallery(button.dataset.projectGallery));
+  });
+
+  closeButton?.addEventListener('click', () => galleryDialog?.close());
+
+  galleryDialog?.addEventListener('click', (event) => {
+    if (event.target === galleryDialog) {
+      galleryDialog.close();
+    }
+  });
+</script>
+
+<style>
+  .project-swiper {
+    --swiper-theme-color: #2aa4ff;
+    --swiper-navigation-size: 22px;
+    --swiper-pagination-bullet-inactive-color: rgba(255, 255, 255, 0.75);
+    --swiper-pagination-bullet-inactive-opacity: 1;
+  }
+
+  .project-swiper .swiper-button-prev,
+  .project-swiper .swiper-button-next {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.46);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+  }
+</style>

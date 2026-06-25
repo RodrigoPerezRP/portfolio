@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import { techStack } from '../data/portfolio';
+---
+
+<section id="tech-stack" class="mx-auto w-full max-w-[920px] px-6 pt-20 md:pt-28">
+  <SectionTitle title="My Tech Stack" subtitle="Technologies I've been working with recently" />
+
+  <div class="mt-20 grid grid-cols-3 justify-items-center gap-x-14 gap-y-14 sm:grid-cols-4 md:grid-cols-6 md:gap-x-20">
+    {techStack.map((tech) => (
+      <div class="group grid size-20 place-items-center" title={tech.name}>
+        <Icon
+          name={tech.icon}
+          class="size-16 transition duration-200 group-hover:-translate-y-1 group-hover:scale-105 md:size-20"
+          style={`color: ${tech.color}`}
+        />
+      </div>
+    ))}
+  </div>
+</section>

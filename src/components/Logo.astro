@@ -1,0 +1,24 @@
+---
+interface Props {
+  muted?: boolean;
+}
+
+const { muted = false } = Astro.props;
+---
+
+<a
+  href="#home"
+  class="inline-flex flex-col items-center leading-none"
+  aria-label="Go to home"
+>
+  <span
+    class:list={[
+      "text-[25px] font-extrabold tracking-normal",
+      muted
+        ? "text-[var(--heading)] dark:text-[#d8d8de]"
+        : "bg-linear-to-r from-[#00c2ff] via-[#645cff] to-[#ff00c7] bg-clip-text text-transparent",
+    ]}
+  >
+    {"{0210}"}
+  </span>
+</a>

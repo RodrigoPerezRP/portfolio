@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { navItems, socialLinks } from '../data/portfolio';
+---
+
+<header class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-[var(--bg)]/88 backdrop-blur-md">
+  <div class="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-6 md:px-8">
+    <Logo />
+
+    <nav class="hidden items-center gap-12 text-[14px] font-medium text-[var(--text)]/80 md:flex">
+      {navItems.map((item) => (
+        <a class="transition hover:text-[#2aa4ff]" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-5">
+      <div class="hidden items-center gap-5 text-[var(--heading)] dark:text-[#dcdce3] sm:flex">
+        {socialLinks.map((link) => (
+          <a class="transition hover:text-[#2aa4ff]" href={link.href} aria-label={link.label} target="_blank" rel="noopener noreferrer">
+            <Icon name={link.icon} class="size-5" />
+          </a>
+        ))}
+      </div>
+
+      <button
+        id="theme-toggle"
+        class="grid size-10 place-items-center rounded-full text-[var(--heading)] transition hover:bg-[var(--surface-muted)]"
+        type="button"
+        aria-label="Toggle color theme"
+      >
+        <Icon name="moon" set="lucide" class="size-5 dark:hidden" />
+        <Icon name="sun" set="lucide" class="hidden size-5 dark:block" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const toggle = document.querySelector('#theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+</script>

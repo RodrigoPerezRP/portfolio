@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f7f7fb;
+  --text: #1e2035;
+  --heading: #44466f;
+  --muted: #777783;
+  --line: #dedee8;
+  --card-shadow: 0 24px 55px rgba(28, 30, 47, 0.16);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #171717;
+  --surface: #252525;
+  --surface-muted: #303030;
+  --text: #efeff4;
+  --heading: #e7e7eb;
+  --muted: #a7a7ad;
+  --line: #2d2d2d;
+  --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #20b8ff;
+  color: #ffffff;
+}
